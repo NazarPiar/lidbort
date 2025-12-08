@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ЛидБорт — предприятия Беларуси</title>
+<meta name="description" content="Рабочая база частных предприятий Беларуси: телефоны, почты, города, приоритеты и воронка обзвона.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0E13'/%3E%3Cpath d='M22 18c2-2 5-1 6 1l2 5c1 2 0 3-1 4l-2 2c2 5 6 9 11 11l2-2c1-1 3-2 4-1l5 2c2 1 3 4 1 6l-3 3c-2 2-5 3-8 2C28 47 17 36 13 25c-1-3 0-6 2-8z' fill='%23F5B84A'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5c1.2-.7 2.7-.4 3.5.8l1.5 2.4c.7 1.1.5 2.5-.4 3.4l-1 1a13.7 13.7 0 0 0 5.7 5.7l1-1c.9-.9 2.3-1.1 3.4-.4l2.4 1.5c1.2.8 1.5 2.3.8 3.5l-1.1 1.9c-.9 1.5-2.7 2.3-4.4 1.9C12 22.9 4.1 15 2.6 8c-.4-1.7.4-3.5 1.9-4.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 7.1 5.3c.5.4 1.3.4 1.8 0L20 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.5 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.8-5.3 2.8 1.1-5.8L3.5 9.7l5.9-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.5h14v11L14.5 20H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-mailopen" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m3.5 9 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__mark"><svg class="icon"><use href="#i-phone"/></svg></div>
+      <div class="brand__text">
+        <div class="brand__name">ЛидБорт</div>
+        <div class="brand__sub">Беларусь · обзвон предприятий</div>
+      </div>
+    </div>
+
+    <label class="search" for="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Компания, телефон, e-mail, город, ниша…">
+      <kbd>/</kbd>
+    </label>
+
+    <div class="topbar__actions">
+      <button id="mobileFilters" class="btn btn--ghost only-mobile" aria-label="Открыть фильтры">
+        <svg class="icon"><use href="#i-filter"/></svg>
+        <span class="btn__label">Фильтры</span>
+      </button>
+      <button id="exportBtn" class="btn btn--ghost">
+        <svg class="icon"><use href="#i-download"/></svg>
+        <span class="btn__label">CSV</span>
+      </button>
+      <button id="callBtn" class="btn btn--accent">
+        <svg class="icon"><use href="#i-play"/></svg>
+        <span class="btn__label">Обзвон</span>
+        <span id="callCount" class="pill-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Фильтры и прогресс">
+      <div class="sidebar__mobile-head only-mobile">
+        <span>Фильтры</span>
+        <button id="mobileFiltersClose" class="drawer__close" aria-label="Закрыть фильтры">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <section class="filter-group manager-box">
+        <div class="filter-head">
+          <span>Менеджер</span>
+          <span id="syncBadge" class="sync-badge" aria-live="polite">Облако</span>
+        </div>
+        <input id="managerName" class="manager-input" type="text" maxlength="40" autocomplete="off" placeholder="Ваше имя для отметок">
+        <p class="legend">Отметки общие: статусы, заметки и перезвоны видят все менеджеры.</p>
+      </section>
+
+      <section class="card progress-card">
+        <div class="progress-card__top">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 76 76" aria-hidden="true">
+              <circle class="ring__bg" cx="38" cy="38" r="31"/>
+              <circle class="ring__fg" id="ringFg" cx="38" cy="38" r="31"/>
+            </svg>
+            <div class="ring__value" id="ringValue">0%</div>
+          </div>
+          <div class="progress-card__info">
+            <div class="eyebrow">Прогресс обзвона</div>
+            <div class="progress-card__value"><span id="processedCount">0</span><span class="progress-card__of"> / <span id="totalAll">0</span></span></div>
+            <div class="progress-card__hint">обработано</div>
+          </div>
+        </div>
+        <div class="progress-stats">
+          <div class="progress-stat"><b id="statTalk">0</b><span>в работе</span></div>
+          <div class="progress-stat"><b id="statInterested">0</b><span>интерес</span></div>
+          <div class="progress-stat"><b id="statRefused">0</b><span>отказ</span></div>
+          <div class="progress-stat"><b id="statLeft">0</b><span>к обзвону</span></div>
+        </div>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <span>Область</span>
+          <button class="link" data-all="regions">все</button>
+        </div>
+        <div id="regionList" class="filter-list filter-list--regions"></div>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <span>Город</span>
+          <button class="link" data-city-reset>сброс</button>
+        </div>
+        <select id="cityFilter" class="select" aria-label="Фильтр по городу"></select>
+        <div id="cityChips" class="city-chips" aria-label="Быстрый выбор города"></div>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <span>Статус</span>
+          <button class="link" data-all="statuses">все</button>
+        </div>
+        <div id="statusList" class="filter-list"></div>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head"><span>Приоритет</span></div>
+        <div id="prioList" class="chips"></div>
+        <p class="legend">A — писать напрямую · B — через руководителя<br>C — тендер и юрлицо</p>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <span>Категория предприятий</span>
+          <button class="link" data-all="cats">все</button>
+        </div>
+        <div id="catList" class="filter-list filter-list--cats"></div>
+        <p class="legend">Кому какой сценарий ИИ предлагаем — как на сайте.</p>
+      </section>
+
+      <section class="filter-group">
+        <div class="filter-head">
+          <span>Отрасль</span>
+          <button class="link" data-all="sections">все</button>
+        </div>
+        <div id="sectionList" class="filter-list filter-list--sections"></div>
+      </section>
+
+      <section class="filter-group">
+        <label class="toggle">
+          <input id="topOnly" type="checkbox">
+          <span class="toggle__track"></span>
+          <span class="toggle__label">Только ТОП-15</span>
+        </label>
+        <label class="toggle">
+          <input id="phoneOnly" type="checkbox">
+          <span class="toggle__track"></span>
+          <span class="toggle__label">Только с телефоном</span>
+        </label>
+      </section>
+
+      <section class="filter-group filter-group--actions">
+        <button id="resetFilters" class="btn btn--ghost btn--sm">Сбросить фильтры</button>
+        <button id="resetProgress" class="btn btn--danger btn--sm">Сбросить прогресс</button>
+      </section>
+
+      <p class="source">База от 04.12.2026 · <span id="sourceCount">0</span> частных организаций, <span id="sourceCities">0</span> городов.<br>Только публичные рабочие контакты с официальных сайтов и каталогов.</p>
+
+      <button id="applyFilters" class="btn btn--accent btn--wide only-mobile sidebar__apply">
+        Показать <span id="applyCount">0</span>
+      </button>
+    </aside>
+
+    <section class="content">
+      <div class="listbar">
+        <div class="listbar__count">
+          <b id="resultCount">0</b>
+          <span id="resultHint">из 0</span>
+        </div>
+        <label class="sort">
+          <span>Сортировка</span>
+          <select id="sort">
+            <option value="prio">Приоритет</option>
+            <option value="city">По городу</option>
+            <option value="id">По номеру</option>
+            <option value="name">По названию</option>
+            <option value="status">По статусу</option>
+            <option value="updated">Недавние</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tablehead" id="tablehead">
+        <span>Компания</span>
+        <span>Контакты</span>
+        <span>Статус</span>
+      </div>
+
+      <div id="list" class="list"></div>
+
+      <div class="show-more">
+        <button id="showMore" class="btn btn--ghost btn--wide" hidden>
+          Показать ещё <span id="showMoreCount">0</span>
+        </button>
+      </div>
+
+      <div id="empty" class="empty" hidden>
+        <div class="empty__icon"><svg class="icon"><use href="#i-search"/></svg></div>
+        <h3>Ничего не найдено</h3>
+        <p>Измените запрос или сбросьте фильтры.</p>
+        <button id="emptyReset" class="btn btn--ghost">Сбросить фильтры</button>
+      </div>
+
+      <footer class="footnote">
+        <span>ЛидБорт · частные предприятия Беларуси</span>
+        <span id="syncNote">Отметки сохраняются в облаке и видны всем менеджерам</span>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<div id="scrim" class="scrim"></div>
+<div id="drawerRoot"></div>
+<div id="callRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
